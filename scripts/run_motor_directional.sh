@@ -11,12 +11,22 @@ INIT_X="${1:-0.0}"
 INIT_Y="${2:-0.0}"
 INIT_YAW="${3:-0.0}"
 
-source /opt/ros/humble/setup.bash
-source /home/hprobot/amr_ws/install/setup.bash
+workspace="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+workspace="${AMR_WORKSPACE:-$workspace}"
+if [[ ! -f "$workspace/install/setup.bash" ]]; then
+    echo "Build the workspace first: $workspace (colcon build --symlink-install)" >&2
+    exit 2
+fi
+if [[ -z "${AMR_MOTOR_DRIVER_PORT:-}" ]]; then
+    echo "Set AMR_MOTOR_DRIVER_PORT or source the configured config/usb_ports.env first." >&2
+    exit 2
+fi
+source /opt/ros/humble/setup.bash || exit 1
+source "$workspace/install/setup.bash" || exit 1
 
 exec ros2 run helper_control motor_driver --ros-args \
   -r __node:=motor_driver_node \
-  -p serial_port:=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0 \
+  -p "serial_port:=$AMR_MOTOR_DRIVER_PORT" \
   -p cmd_vel_topic:=/control/cmd_vel_test \
   -p directional_safety_enabled:=true \
   -p directional_scan_topic:=/perception/scan/raw \

@@ -4,7 +4,7 @@
 ros2 launch helper_navigation mapping_navigation.launch.py rviz:=true motor:=true
 
 * 지도 저장 명령어
-ros2 run nav2_map_server map_saver_cli -f ~/workspace/helper_robotics/src/helper_navigation/maps/helper_map
+ros2 run nav2_map_server map_saver_cli -f "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}/src/helper_navigation/maps/helper_map"
 '''
 
 from launch import LaunchDescription

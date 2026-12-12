@@ -6,7 +6,7 @@ cloud, 장애물 판단, 주행 behavior 명령을 만드는 ROS 2 패키지입�
 ## 빌드와 실행
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 colcon build --symlink-install --packages-select helper_msgs helper_perception
 source install/setup.bash
 ```
