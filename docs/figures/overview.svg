@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="431" viewBox="0 0 960 431" role="img"><title>센서에서 주행까지, MQTT 연결</title>
+<rect x="0" y="0" width="960" height="431" rx="20" fill="#101E30" stroke="none" stroke-width="1.5"/>
+<rect x="32" y="28" width="8" height="24" rx="3" fill="#60E4CE" stroke="none" stroke-width="1.5"/>
+<text x="56" y="48" fill="#F6FAFF" text-anchor="start" font-size="22" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">ROS 2 패키지와 명령 흐름</text>
+<text x="928" y="47" fill="#B9CCDF" text-anchor="end" font-size="17" font-family="Consolas,monospace" font-weight="500">AMR   /   HUMBLE</text>
+<path d="M32 72 H928" stroke="#425C75" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="102" width="246" height="76" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="155.0" y="135.0" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">LiDAR · Depth</text>
+<text x="155.0" y="164.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">거리와 깊이 영상</text>
+<rect x="356" y="102" width="246" height="76" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="479.0" y="135.0" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">센서 처리</text>
+<text x="479.0" y="164.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">스캔 · 장애물 판단</text>
+<rect x="681" y="102" width="247" height="76" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="804.5" y="135.0" fill="#86BDFF" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">SLAM · 위치 추정</text>
+<text x="804.5" y="164.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">지도와 로봇 위치</text>
+<path d="M278 140 L349 140" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M339.0 146.0 L349 140 L339.0 134.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M602 140 L674 140" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M664.0 146.0 L674 140 L664.0 134.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="253" width="246" height="80" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="155.0" y="288.0" fill="#FFCE7F" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">MD200T</text>
+<text x="155.0" y="317.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">좌우 구동 모터</text>
+<rect x="356" y="253" width="246" height="80" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="479.0" y="288.0" fill="#FFCE7F" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">속도 제한</text>
+<text x="479.0" y="317.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">차동 구동 RPM 변환</text>
+<rect x="681" y="253" width="247" height="80" rx="13" fill="#1C324A" stroke="#425C75" stroke-width="1.5"/>
+<text x="804.5" y="288.0" fill="#60E4CE" text-anchor="middle" font-size="23" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="700">Nav2 · 주행 상태</text>
+<text x="804.5" y="317.0" fill="#B9CCDF" text-anchor="middle" font-size="18" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">경로 계획과 속도 명령</text>
+<path d="M805 178 L805 246" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M799.0 236.0 L805 246 L811.0 236.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M479 178 L479 246" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M473.0 236.0 L479 246 L485.0 236.0" stroke="#86BDFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="495" y="222" fill="#86BDFF" text-anchor="start" font-size="17" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="500">장애물</text>
+<path d="M681 293 L609 293" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M619.0 287.0 L609 293 L619.0 299.0" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M356 293 L285 293" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M295.0 287.0 L285 293 L295.0 299.0" stroke="#FFCE7F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="32" y="358" width="570" height="59" rx="10" fill="#143F48" stroke="none" stroke-width="1.5"/>
+<text x="317" y="395" fill="#60E4CE" text-anchor="middle" font-size="21" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">관제 패널   ↔   MQTT   ↔   VDA5050 어댑터</text>
+<path d="M602 387 L751 387 L751 340" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M757.0 350.0 L751 340 L745.0 350.0" stroke="#60E4CE" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M860 333 L860 405 L609 405" stroke="#B9CCDF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M619.0 399.0 L609 405 L619.0 411.0" stroke="#B9CCDF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="670" y="379" fill="#60E4CE" text-anchor="middle" font-size="16" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">주문</text>
+<text x="804" y="398" fill="#B9CCDF" text-anchor="middle" font-size="16" font-family="Arial,Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-weight="600">상태</text>
+</svg>
