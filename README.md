@@ -6,6 +6,10 @@ an MD200T motor driver, and a minimal VDA5050 MQTT adapter.
 
 **Target environment:** Ubuntu 22.04, ROS 2 Humble, Python 3.10
 
+For a first run without hardware, follow [Installation](#installation) and
+start the [software-only navigation demo](#1-software-only-navigation-demo).
+The [virtual VDA5050 demo](#3-virtual-vda5050-demo) adds MQTT and a browser panel.
+
 ## Packages
 
 | Package | Purpose |
@@ -36,12 +40,14 @@ rosdep update
 
 `sudo rosdep init` is only required once per machine.
 
-Clone the workspace and import the external LiDAR driver:
+Clone this repository into `~/workspace/helper_robotics` so the paths used
+throughout this guide match the checkout. The external LiDAR driver is pinned
+in [dependencies.repos](dependencies.repos).
 
 ```bash
 mkdir -p ~/workspace
 cd ~/workspace
-git clone https://github.com/ooooo333i/helper_robotics.git
+git clone https://github.com/yr99032536-hue/hprobotics_amr2.git helper_robotics
 cd helper_robotics
 vcs import src < dependencies.repos
 ```
@@ -132,6 +138,9 @@ ros2 run nav2_map_server map_saver_cli -f \
 ```
 
 #### Navigation on a Saved Map
+
+The example below uses `helper_map.yaml` created by the preceding map-saving
+step. If you saved your map under another name, update the `map` argument.
 
 ```bash
 source ~/workspace/helper_robotics/config/usb_ports.env
