@@ -1,7 +1,7 @@
 '''
 저장된 map 주행용
 
-ros2 launch helper_navigation map_navigation.launch.py map:=/home/jiming/workspace/helper_robotics/src/helper_navigation/maps/helper_map.yaml rviz:=true motor:=true
+ros2 launch helper_navigation map_navigation.launch.py map:="${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}/src/helper_navigation/maps/helper_map.yaml" rviz:=true motor:=true
 '''
 
 from launch import LaunchDescription

@@ -6,7 +6,7 @@
 ## 빌드와 확인
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 colcon build --symlink-install --packages-select helper_msgs
 source install/setup.bash
 

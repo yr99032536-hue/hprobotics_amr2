@@ -6,7 +6,7 @@ behavior 기반 정지/재개를 연결합니다.
 ## 빌드
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 colcon build --symlink-install --packages-select \
   helper_msgs helper_description helper_control helper_perception helper_navigation
 source install/setup.bash
@@ -29,7 +29,7 @@ fake scan과 `/control/cmd_vel_safe` 적분 odometry를 사용합니다. RViz의
 USB 포트 환경을 먼저 불러온 뒤 실행합니다.
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 source config/usb_ports.env
@@ -48,14 +48,14 @@ SLAM Toolbox, Nav2, behavior manager를 실행합니다. 현재
 
 ```bash
 ros2 run nav2_map_server map_saver_cli -f \
-  ~/workspace/helper_robotics/src/helper_navigation/maps/helper_map
+  "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}/src/helper_navigation/maps/helper_map"
 ```
 
 ### 저장된 지도에서 실제 주행
 
 ```bash
 ros2 launch helper_navigation map_navigation.launch.py \
-  map:=$HOME/workspace/helper_robotics/src/helper_navigation/maps/helper_map.yaml \
+  map:="${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}/src/helper_navigation/maps/helper_map.yaml" \
   front_lidar_port:=${AMR_FRONT_LIDAR_PORT} \
   motor_port:=${AMR_MOTOR_DRIVER_PORT} \
   motor:=true \

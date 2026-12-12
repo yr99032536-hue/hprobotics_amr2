@@ -7,7 +7,7 @@
 ## 빌드와 실행
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 colcon build --symlink-install --packages-select helper_msgs helper_control
 source install/setup.bash
 ```
@@ -23,7 +23,7 @@ ros2 launch helper_control motor_driver.launch.py \
 `MOTOR_DRIVER_PORT`보다 우선합니다.
 
 ```bash
-export AMR_MOTOR_DRIVER_PORT=/dev/serial/by-id/<motor-device>
+export AMR_MOTOR_DRIVER_PORT="/dev/serial/by-id/<motor-device>"
 ros2 launch helper_control motor_driver.launch.py
 ```
 

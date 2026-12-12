@@ -154,7 +154,7 @@ Nav2 Collision Monitor의 유효 거리점과 충돌 영역을 비교하는 원�
 저장한 실차 스캔 3프레임도 재생한다. 이 시험은 실제 바퀴 이동 성공을 뜻하지 않는다.
 
 ```bash
-cd /home/hprobot/amr_ws
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 PYTHONPATH=src/helper_control:$PYTHONPATH python3 -m pytest -q \
@@ -184,7 +184,7 @@ directional_safety_enabled:=true일 때만 사용된다.
 키보드 timeout 시 0 명령 누락도 수정했다.
 
 지도 백업:
- /home/hprobot/amr_ws/maps/backups/before_gap_fix_20260914_1
+ maps/backups/before_gap_fix_20260914_1
 (.pgm, .yaml, .posegraph, .data).
 SLAM을 재시작하지 않는 모터 교체로 기존 지도를 보존한다.
 odometry에는 피드백 부재 시 명령 기반 추정이 포함되므로 odom 증가만으로

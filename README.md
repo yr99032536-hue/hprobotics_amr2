@@ -49,6 +49,7 @@ mkdir -p ~/workspace
 cd ~/workspace
 git clone https://github.com/yr99032536-hue/hprobotics_amr2.git helper_robotics
 cd helper_robotics
+export AMR_WORKSPACE="$PWD"
 vcs import src < dependencies.repos
 ```
 
@@ -65,7 +66,9 @@ Source ROS 2 and the workspace in every new terminal:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/workspace/helper_robotics/install/setup.bash
+# For a custom checkout, set AMR_WORKSPACE to the absolute workspace path.
+export AMR_WORKSPACE="${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
+source "$AMR_WORKSPACE/install/setup.bash"
 ```
 
 ## Run Modes
@@ -99,12 +102,17 @@ ros2 topic pub --times 3 /planning/behavior_cmd \
 Configure the connected USB devices:
 
 ```bash
-cd ~/workspace/helper_robotics
+cd "$AMR_WORKSPACE"
 ./scripts/usb_port_setup.sh scan
 ./scripts/usb_port_setup.sh configure
 source config/usb_ports.env
 ./scripts/usb_port_setup.sh check
 ```
+
+The standalone motor scripts resolve the workspace relative to their location
+unless `AMR_WORKSPACE` is set. They require `AMR_MOTOR_DRIVER_PORT` from the
+configuration above and stop if it is missing. Verify the port against the
+connected hardware before use.
 
 If serial access is denied, add the current user to `dialout` and log in again:
 
@@ -134,7 +142,7 @@ Save the map:
 
 ```bash
 ros2 run nav2_map_server map_saver_cli -f \
-  ~/workspace/helper_robotics/src/helper_navigation/maps/helper_map
+  "$AMR_WORKSPACE/src/helper_navigation/maps/helper_map"
 ```
 
 #### Navigation on a Saved Map
@@ -143,10 +151,10 @@ The example below uses `helper_map.yaml` created by the preceding map-saving
 step. If you saved your map under another name, update the `map` argument.
 
 ```bash
-source ~/workspace/helper_robotics/config/usb_ports.env
+source "$AMR_WORKSPACE/config/usb_ports.env"
 
 ros2 launch helper_navigation map_navigation.launch.py \
-  map:=$HOME/workspace/helper_robotics/src/helper_navigation/maps/helper_map.yaml \
+  map:="$AMR_WORKSPACE/src/helper_navigation/maps/helper_map.yaml" \
   front_lidar_port:=${AMR_FRONT_LIDAR_PORT} \
   motor_port:=${AMR_MOTOR_DRIVER_PORT} \
   motor:=true \

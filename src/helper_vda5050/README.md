@@ -11,7 +11,7 @@ subset입니다.
 sudo apt update
 sudo apt install python3-paho-mqtt mosquitto mosquitto-clients
 
-cd ~/workspace/helper_robotics
+cd "${AMR_WORKSPACE:-$HOME/workspace/helper_robotics}"
 colcon build --symlink-install --packages-select \
   helper_vda5050 helper_navigation
 source install/setup.bash
