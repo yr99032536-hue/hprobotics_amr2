@@ -12,13 +12,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'front_serial_port',
-            default_value=EnvironmentVariable(
-                'AMR_FRONT_LIDAR_PORT',
-                default_value=(
-                    '/dev/serial/by-path/'
-                    'platform-3610000.usb-usb-0:2.3:1.0-port0'
-                ),
-            ),
+            default_value=EnvironmentVariable('AMR_FRONT_LIDAR_PORT'),
         ),  # port
         DeclareLaunchArgument('front_serial_baudrate', default_value='460800'),  # 통신속도
         DeclareLaunchArgument('front_frame_id', default_value='laser_front'),  # 좌표계 기준

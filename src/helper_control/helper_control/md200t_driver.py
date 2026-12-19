@@ -13,7 +13,7 @@ class MD200TDriver:
 
     def __init__(
         self,
-        port='/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0',
+        port='',
         baudrate=57600,
         robot_id=1,
         max_rpm=4000,
@@ -43,6 +43,9 @@ class MD200TDriver:
         self.CMD_BRAKE = 4
 
     def connect(self):
+        if not self.port or not self.port.strip():
+            self.last_error = 'Set AMR_MOTOR_DRIVER_PORT or supply an explicit serial port.'
+            return False
         if serial is None:
             self.last_error = 'pyserial is not installed. Install python3-serial.'
             print(f'[ERROR] {self.last_error}', flush=True)

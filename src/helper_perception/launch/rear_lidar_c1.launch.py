@@ -12,13 +12,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'rear_serial_port',
-            default_value=EnvironmentVariable(
-                'AMR_REAR_LIDAR_PORT',
-                default_value=(
-                    '/dev/serial/by-path/'
-                    'platform-3610000.usb-usb-0:2.1.1:1.0-port0'
-                ),
-            ),
+            default_value=EnvironmentVariable('AMR_REAR_LIDAR_PORT'),
         ),
         DeclareLaunchArgument('rear_serial_baudrate', default_value='460800'),
         DeclareLaunchArgument('rear_frame_id', default_value='laser_rear'),

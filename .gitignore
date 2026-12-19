@@ -7,3 +7,6 @@ docs/
 src/helper_perception/docs/
 src/helper_test.zip
 maps/
+
+# Generated for the local robot by scripts/usb_port_setup.sh
+/config/usb_ports.env

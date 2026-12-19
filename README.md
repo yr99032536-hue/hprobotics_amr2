@@ -128,6 +128,8 @@ ros2 launch helper_vda5050 vda5050_demo_panel.launch.py \
 
 ### USB 포트 확인
 
+`config/usb_ports.env`는 로봇마다 생성하며 Git에서 제외합니다. 이전 버전을 업데이트하기 전에 기존 설정 파일을 별도로 보관하세요. 연결을 바꿨다면 아래 절차로 다시 확인합니다. LiDAR와 모터 포트는 실행 인자 또는 환경 변수(`AMR_FRONT_LIDAR_PORT`, `AMR_REAR_LIDAR_PORT`, `AMR_MOTOR_DRIVER_PORT`)로 지정합니다. 실제 모터를 쓸 때 포트가 비어 있으면 연결을 중단합니다.
+
 ```bash
 cd "$AMR_WORKSPACE"
 ./scripts/usb_port_setup.sh scan

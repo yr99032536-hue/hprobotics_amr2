@@ -1,4 +1,5 @@
 import argparse
+import os
 import time
 
 from helper_control.md200t_driver import MD200TDriver
@@ -10,9 +11,8 @@ def build_parser():
     )
     parser.add_argument(
         '--port',
-        default=(
-            '/dev/serial/by-id/'
-            'usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0'
+        default=os.environ.get(
+            'AMR_MOTOR_DRIVER_PORT', os.environ.get('MOTOR_DRIVER_PORT', '')
         ),
         help='Serial port for the MD200T driver.',
     )
