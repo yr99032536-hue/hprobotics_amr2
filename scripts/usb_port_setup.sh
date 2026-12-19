@@ -137,7 +137,7 @@ prompt_path() {
     local value
 
     while true; do
-        read -r -p "${label} [${current}]: " value
+        read -r -p "${label} [${current}]: " value || return 1
         value="${value:-$current}"
 
         if [[ -z "$value" ]]; then
@@ -192,13 +192,13 @@ configure_devices() {
     echo "Use /dev/v4l/by-id/... for the depth camera when available."
     echo
 
-    front="$(prompt_path "Front lidar serial port" "${AMR_FRONT_LIDAR_PORT:-}")"
+    front="$(prompt_path "Front lidar serial port" "${AMR_FRONT_LIDAR_PORT:-}")" || return 1
     echo
-    rear="$(prompt_path "Rear lidar serial port" "${AMR_REAR_LIDAR_PORT:-}")"
+    rear="$(prompt_path "Rear lidar serial port" "${AMR_REAR_LIDAR_PORT:-}")" || return 1
     echo
-    motor="$(prompt_path "Motor driver serial port" "${AMR_MOTOR_DRIVER_PORT:-}")"
+    motor="$(prompt_path "Motor driver serial port" "${AMR_MOTOR_DRIVER_PORT:-}")" || return 1
     echo
-    depth="$(prompt_path "Depth camera video device" "${AMR_DEPTH_CAMERA_DEVICE:-}")"
+    depth="$(prompt_path "Depth camera video device" "${AMR_DEPTH_CAMERA_DEVICE:-}")" || return 1
     echo
 
     if [[ "$(real_device "$front")" == "$(real_device "$rear")" ||
@@ -245,10 +245,12 @@ check_devices() {
     check_one "motor driver" "${AMR_MOTOR_DRIVER_PORT:-}" || failed=1
     check_one "depth camera" "${AMR_DEPTH_CAMERA_DEVICE:-}" || failed=1
 
-    if [[ "$failed" -eq 0 &&
-          "$(real_device "$AMR_FRONT_LIDAR_PORT")" == "$(real_device "$AMR_REAR_LIDAR_PORT")" ]]; then
+    if [[ "$failed" -eq 0 && (
+          "$(real_device "$AMR_FRONT_LIDAR_PORT")" == "$(real_device "$AMR_REAR_LIDAR_PORT")" ||
+          "$(real_device "$AMR_FRONT_LIDAR_PORT")" == "$(real_device "$AMR_MOTOR_DRIVER_PORT")" ||
+          "$(real_device "$AMR_REAR_LIDAR_PORT")" == "$(real_device "$AMR_MOTOR_DRIVER_PORT")" ) ]]; then
         echo
-        echo "FAIL: front lidar and rear lidar resolve to the same device"
+        echo "FAIL: front lidar, rear lidar and motor must use distinct devices"
         failed=1
     fi
 

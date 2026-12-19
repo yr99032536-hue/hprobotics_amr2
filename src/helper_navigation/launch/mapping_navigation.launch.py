@@ -74,13 +74,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'motor_port',
-            default_value=EnvironmentVariable(
-                'AMR_MOTOR_DRIVER_PORT',
-                default_value=(
-                    '/dev/serial/by-id/'
-                    'usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0'
-                ),
-            ),
+            default_value=EnvironmentVariable('AMR_MOTOR_DRIVER_PORT', default_value=''),
             description='Serial port for the motor driver.',
         ),
         DeclareLaunchArgument(

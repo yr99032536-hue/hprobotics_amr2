@@ -68,13 +68,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'front_lidar_port',
-            default_value=EnvironmentVariable(
-                'AMR_FRONT_LIDAR_PORT',
-                default_value=(
-                    '/dev/serial/by-path/'
-                    'platform-3610000.usb-usb-0:2.3:1.0-port0'
-                ),
-            ),
+            default_value=EnvironmentVariable('AMR_FRONT_LIDAR_PORT'),
             description='Serial port for the front LiDAR.',
         ),
         DeclareLaunchArgument(
@@ -84,13 +78,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'motor_port',
-            default_value=EnvironmentVariable(
-                'AMR_MOTOR_DRIVER_PORT',
-                default_value=(
-                    '/dev/serial/by-id/'
-                    'usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0'
-                ),
-            ),
+            default_value=EnvironmentVariable('AMR_MOTOR_DRIVER_PORT', default_value=''),
             description='Serial port for the motor driver.',
         ),
         DeclareLaunchArgument(

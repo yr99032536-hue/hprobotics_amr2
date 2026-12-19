@@ -35,3 +35,12 @@ def test_parser_rejects_wrong_total_length():
     raw = bytes([184, 183, 1, 143, 2, 120])
     packet = raw + bytes([(-sum(raw)) & 255])
     assert driver._parse_pid_response(packet, 143, 2) is None
+
+
+def test_unconfigured_driver_never_opens_a_serial_port():
+    with patch('helper_control.md200t_driver.serial') as serial:
+        for port in ('', '   ', None):
+            driver = MD200TDriver(port=port)
+            assert not driver.connect()
+            assert 'AMR_MOTOR_DRIVER_PORT' in driver.last_error
+        serial.Serial.assert_not_called()

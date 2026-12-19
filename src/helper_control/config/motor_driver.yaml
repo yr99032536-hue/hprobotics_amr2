@@ -3,7 +3,7 @@ motor_driver_node:
     cmd_vel_topic: /control/cmd_vel_safe
     odom_topic: /control/odom
 
-    serial_port: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0
+    # Set serial_port via the launch argument or AMR_MOTOR_DRIVER_PORT.
     baud_rate: 57600
     driver_id: 1
 
