@@ -28,9 +28,8 @@ ros2 run helper_status status_node
 
 ## 구현 로직
 
-odometry callback은 최신 x/y만 저장하고, 별도 timer가 저장값과 고정 상태값으로
-`RobotStatus`를 구성해 발행합니다. 따라서 현재 노드는 실제 배터리나 동작 상태를
-수집하는 완성형 상태 집계기가 아니라 인터페이스 연결용 초기 구현입니다.
+오도메트리 콜백이 최신 x, y 좌표를 저장합니다. 타이머는 이 좌표로 `RobotStatus`를 구성해 발행합니다.
+인터페이스 연결 시험용으로 배터리와 동작 상태에는 고정값을 사용합니다.
 
 ```bash
 ros2 topic echo /control/status

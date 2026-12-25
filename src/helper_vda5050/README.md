@@ -1,9 +1,8 @@
 # helper_vda5050
 
-`helper_vda5050`은 VDA5050 형식의 MQTT order/instant action을 내부 ROS 2
-navigation topic으로 변환하고, 로봇 pose와 behavior를 MQTT state로 내보내는
-adapter입니다. 전체 VDA5050 표준 구현이 아니라 현재 주행 데모에 필요한 최소
-subset입니다.
+`helper_vda5050`은 주행 데모에 필요한 VDA5050 메시지를 처리합니다.
+MQTT로 받은 주문과 즉시 동작을 ROS 2 내비게이션 토픽으로 변환하고,
+로봇의 위치와 동작 상태를 MQTT `state`로 발행합니다.
 
 ## 준비와 실행
 
@@ -64,8 +63,7 @@ instant action mapping:
 | 그 외 | 로그 후 무시 |
 
 state에는 마지막 order id, odometry pose, behavior 정보, 간단한
-`batteryState`, `safetyState`, `driving`이 포함됩니다. 배터리 값 등은 실제
-장치 상태가 아닌 초기값입니다.
+`batteryState`, `safetyState`, `driving`이 포함됩니다. 배터리 값 등은 장치에서 읽는 대신 초기값을 사용합니다.
 
 ## ROS 2 입출력
 

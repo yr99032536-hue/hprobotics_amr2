@@ -145,7 +145,7 @@ local planner가 회피 속도를 계산하고, 기본 Nav2 BT
 | `/control/cmd_vel_safe` (`geometry_msgs/msg/Twist`) | `/control/odom` (`nav_msgs/msg/Odometry`), `odom -> base_link` TF |
 
 속도를 최대 선속도 0.35 m/s, 각속도 1.2 rad/s로 제한하고 시간 적분합니다.
-0.5초간 새 명령이 없으면 정지합니다. 데모 전용이며 실제 센서 odometry가 아닙니다.
+새 명령이 0.5초 동안 들어오지 않으면 정지합니다. 데모에서는 적분한 속도로 가상 오도메트리를 생성합니다.
 
 ## 주요 topic
 
