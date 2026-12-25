@@ -76,9 +76,9 @@ source "$AMR_WORKSPACE/install/setup.bash"
 
 아래 데모는 가상 센서와 속도 명령으로 계산한 위치를 사용합니다. `stop` 명령을 보내면 속도가 0으로 떨어지고, 3초 뒤 `run`을 보내면 같은 목표를 향해 다시 움직입니다.
 
-[![가상 AMR이 3초 동안 멈췄다가 같은 목표로 다시 출발하는 주행 기록](docs/media/nav2-stop-resume.webp)](https://github.com/yr99032536-hue/hprobotics_amr2/raw/refs/heads/main/docs/media/nav2-stop-resume.mp4)
+[![가상 AMR이 3초 동안 멈췄다가 같은 목표로 다시 출발하는 주행 기록](docs/media/nav2-stop-resume.webp)](https://www.youtube.com/watch?v=8-BmFYStZ_0)
 
-[주행 기록 내려받기 · MP4, 18초](https://github.com/yr99032536-hue/hprobotics_amr2/raw/refs/heads/main/docs/media/nav2-stop-resume.mp4)
+**[YouTube에서 보기 · 18초](https://www.youtube.com/watch?v=8-BmFYStZ_0)** · [MP4 내려받기](https://github.com/yr99032536-hue/hprobotics_amr2/raw/refs/heads/main/docs/media/nav2-stop-resume.mp4)
 
 파란 선은 Nav2가 처음 계획한 경로이고, 민트색 선은 `/control/odom`에 기록된 가상 주행 경로입니다. 목표까지 0.24 m가 남았을 때 위치 허용 오차 0.25 m 안에 들어와 Nav2가 도착을 보고했습니다. 실물 모터나 물리 시뮬레이터 없이 다음 명령으로 실행할 수 있습니다.
 
