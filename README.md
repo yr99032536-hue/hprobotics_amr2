@@ -5,7 +5,7 @@ LiDAR와 깊이 카메라를 사용하는 실내 이동 로봇의 ROS 2 워크�
 
 ![LiDAR와 깊이 카메라의 처리 결과가 위치 추정과 속도 제한에 쓰이고, Nav2가 주행을 계획하며 MQTT 어댑터가 주문과 상태를 주고받습니다.](docs/figures/overview.svg)
 
-[가상 주행 영상](#가상-주행) · [설치와 빌드](#설치와-빌드) · [관제 연동](#관제-연동)
+[가상 주행](#가상-주행) · [설치와 빌드](#설치와-빌드) · [관제 연동](#관제-연동)
 
 ## 실행 환경
 
@@ -72,13 +72,7 @@ source "$AMR_WORKSPACE/install/setup.bash"
 
 ## 가상 주행
 
-아래 데모는 가상 센서와 속도 명령으로 계산한 위치를 사용합니다. `stop` 명령을 보내면 속도가 0으로 떨어지고, 3초 뒤 `run`을 보내면 같은 목표를 향해 다시 움직입니다.
-
-[![가상 AMR이 3초 동안 멈췄다가 같은 목표로 다시 출발하는 주행 기록](docs/media/nav2-stop-resume.webp)](https://www.youtube.com/watch?v=8-BmFYStZ_0)
-
-**[YouTube에서 보기 · 18초](https://www.youtube.com/watch?v=8-BmFYStZ_0)** · [MP4 내려받기](https://github.com/yr99032536-hue/hprobotics_amr2/raw/refs/heads/main/docs/media/nav2-stop-resume.mp4)
-
-파란 선은 Nav2가 처음 계획한 경로이고, 민트색 선은 `/control/odom`에 기록된 가상 주행 경로입니다. 목표까지 0.24 m가 남았을 때 위치 허용 오차 0.25 m 안에 들어와 Nav2가 도착을 보고했습니다. 실물 모터나 물리 시뮬레이터 없이 다음 명령으로 실행할 수 있습니다.
+가상 스캔과 오도메트리를 사용합니다. 물리 시뮬레이터나 모터가 없어도 실행할 수 있습니다.
 
 ```bash
 ros2 launch helper_navigation behavior_nav2_demo.launch.py rviz:=true
